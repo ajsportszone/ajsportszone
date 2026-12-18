@@ -1,11 +1,8 @@
 export async function onRequestGet({ env }) {
   return Response.json({
-    hasAdminPassword: Boolean(env.ADMIN_PASSWORD),
-    hasAdminSessionSecret: Boolean(env.ADMIN_SESSION_SECRET),
-    hasDatabase: Boolean(env.DB)
-  }, {
-    headers: {
-      "Cache-Control": "no-store"
-    }
+    availableBindings: Object.keys(env),
+    hasAdminPassword: !!env.ADMIN_PASSWORD,
+    hasAdminSessionSecret: !!env.ADMIN_SESSION_SECRET,
+    hasDatabase: !!env.DB
   });
 }
